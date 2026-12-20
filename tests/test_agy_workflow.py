@@ -34,6 +34,17 @@ class DiscoveryTests(unittest.TestCase):
 
 class WorkerTests(unittest.TestCase):
     @patch("subprocess.run")
+    def test_denied_actions_are_reported_even_on_success_status(self, run):
+        run.return_value = subprocess.CompletedProcess(["agy"], 0, stdout=json.dumps({
+            "event": "result", "result": {
+                "status": "SUCCESS", "response": "", "denied_actions": [{"action": "command"}]
+            },
+        }))
+        with self.assertRaisesRegex(WORKFLOW["WorkflowError"], "denied a worker tool"):
+            WORKFLOW["run_worker"]("edit notes", cwd=Path("."), role="memory_edit",
+                                   model="gemini-helium-medium")
+
+    @patch("subprocess.run")
     def test_memory_uses_medium_and_plan_mode(self, run):
         run.side_effect = [
             subprocess.CompletedProcess(["agy", "models"], 0,
@@ -49,7 +60,8 @@ class WorkerTests(unittest.TestCase):
         self.assertIn("plan", command)
         self.assertIn("--sandbox", command)
         payload = json.loads(run.call_args_list[1].kwargs["input"])
-        self.assertEqual(payload["message"]["content"], "read notes")
+        self.assertIn("Leave canonical files unchanged", payload["message"]["content"])
+        self.assertTrue(payload["message"]["content"].endswith("read notes"))
 
     @patch("subprocess.run")
     def test_worker_prefers_xhigh_and_bounds_packet(self, run):
