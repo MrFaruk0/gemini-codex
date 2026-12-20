@@ -1,5 +1,13 @@
 # gemini-codex
 
+## Official Antigravity integration
+
+This fork adds an [account-sign-in workflow](docs/official-antigravity.md) for
+using subscription-backed Gemini workers from Codex and GPT workers from
+Antigravity. It discovers the Gemini models available to your signed-in account.
+Use Antigravity's own `/model` and `/swarm` for a Gemini-led session with native
+Orchestrator and Swarm. The original `gcodex` gateway is documented below.
+
 [![CI](https://github.com/jonit-dev/gemini-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/jonit-dev/gemini-codex/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](setup.sh)
 
 Run the OpenAI **Codex CLI harness** against **Gemini 4 Argon** or **Gemini 3.8 Flash**, billed to your
