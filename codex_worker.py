@@ -16,7 +16,7 @@ def run_codex_worker(
         raise ValueError(f"Unknown worker role: {role}")
     sandbox = "read-only" if role == "memory" else "workspace-write"
     command = [
-        "codex", "exec", "--json", "--ephemeral", "--ignore-user-config",
+        "codex", "exec", "--json", "--ephemeral", "--disable", "hooks", "--disable", "multi_agent",
         "--skip-git-repo-check", "--sandbox", sandbox, f"--model={model}",
         "-c", 'model_provider="openai"', "-c", 'approval_policy="never"',
         "-c", f"model_reasoning_effort={json.dumps(reasoning)}", "-",

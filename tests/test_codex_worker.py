@@ -27,4 +27,6 @@ class CodexWorkerTests(unittest.TestCase):
         self.assertIn('model_provider="openai"', command)
         self.assertIn('model_reasoning_effort="max"', command)
         self.assertIn("--ephemeral", command)
+        self.assertIn("multi_agent", command)
+        self.assertNotIn("--ignore-user-config", command)
         self.assertIn("Read the project note", run.call_args.kwargs["input"])
